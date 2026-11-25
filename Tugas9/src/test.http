@@ -1,0 +1,46 @@
+
+### =====================================
+### TUGAS 9 - REST API INVENTARIS LABORATORIUM
+### Framework: Hono.js
+### Server: localhost:3000
+### =====================================
+
+
+### 1. GET - Menampilkan Semua Data Inventaris
+GET http://localhost:3000/api/inventaris
+
+
+### =====================================
+
+
+### 2. GET - Menampilkan Detail Inventaris Berdasarkan ID
+GET http://localhost:3000/api/inventaris/1
+
+
+### =====================================
+
+
+### 3. POST - Menambahkan Data Inventaris Baru
+POST http://localhost:3000/api/inventaris
+Content-Type: application/json
+
+{
+  "nama": "Laptop Acer",
+  "kategori": "Elektronik",
+  "jumlah": 5,
+  "kondisi": "Baik"
+}
+
+
+### =====================================
+
+
+### 4. GET - Mengecek Data Setelah Penambahan
+GET http://localhost:3000/api/inventaris
+
+
+### =====================================
+
+
+### 5. GET - Mengecek Barang dengan ID 5
+GET http://localhost:3000/api/inventaris/5
