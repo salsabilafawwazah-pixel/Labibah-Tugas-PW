@@ -1,0 +1,21 @@
+### Tes Register Berhasil
+POST http://127.0.0.1:8787/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Labibah",
+  "email": "labibah@gmail.com",
+  "password": "12345678",
+  "age": 20
+}
+
+### Tes Register Gagal
+POST http://127.0.0.1:8787/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Li",
+  "email": "labibah",
+  "password": "123",
+  "age": 15
+}
