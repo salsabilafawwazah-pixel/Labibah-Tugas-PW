@@ -88,11 +88,10 @@ Terima kasih!
   // DETAIL PRODUK
   const detailProduk = cart.items.map((item, index) => {
     return `${index + 1}. ${item.name}
-   Jumlah: ${item.quantity}
-   Harga: ${rupiah(item.price)}
-   Subtotal: ${rupiah(item.price * item.quantity)}`
-  }).join('\n\n')
-
+    Jumlah: ${item.quantity}
+    Harga: ${rupiah(item.price)}
+    Subtotal: ${rupiah(item.price * item.quantity)}`
+}).join('\n\n')
   // TOTAL BELANJA
   const total = rupiah(cart.totalPrice)
 
