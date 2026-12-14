@@ -1,13 +1,38 @@
 
 <script setup>
 import { ref } from 'vue'
+import { apiRequest } from '../services/api.js'
 
 const name = ref('')
 const email = ref('')
 const password = ref('')
+const message = ref('')
+const loading = ref(false)
 
-function register() {
-  alert('Registrasi akan dihubungkan ke database pada tahap berikutnya.')
+async function register() {
+  message.value = ''
+  loading.value = true
+
+  try {
+    const result = await apiRequest('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: name.value,
+        email: email.value,
+        password: password.value
+      })
+    })
+
+    message.value = result.message
+
+    name.value = ''
+    email.value = ''
+    password.value = ''
+  } catch (error) {
+    message.value = error.message
+  } finally {
+    loading.value = false
+  }
 }
 </script>
 
@@ -57,10 +82,11 @@ function register() {
           required
         />
 
-        <button type="submit" class="auth-button">
-          Daftar Sekarang
-        </button>
+        <button type="submit" class="auth-button" :disabled="loading">
+  {{ loading ? 'Memproses...' : 'Daftar Sekarang' }}
+</button>
 
+<p v-if="message">{{ message }}</p>
       </form>
 
       <p class="auth-footer">

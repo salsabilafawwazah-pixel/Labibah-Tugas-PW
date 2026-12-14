@@ -1,0 +1,22 @@
+[
+  {
+    "id": "04ca70b7-7a72-49fd-8665-6c58fc75b639",
+    "name": "Pengguna Tes",
+    "title": "Penyalahgunaan wewenang",
+    "category": "Pelanggaran wewenang",
+    "chronology": "Pengujian pengiriman laporan Integrity Report",
+    "location": "Kantor pusat",
+    "status": "Menunggu",
+    "createdAt": "2026-12-14T13:24:23.745Z"
+  },
+  {
+    "id": "5282ad08-0c0a-45a0-92f5-a719fa832e37",
+    "name": "lulu",
+    "title": "penipuan",
+    "category": "Korupsi",
+    "chronology": "membohongi bulukucing",
+    "location": "jetak kab.sonkkot",
+    "status": "Menunggu",
+    "createdAt": "2026-12-14T14:37:19.643Z"
+  }
+]

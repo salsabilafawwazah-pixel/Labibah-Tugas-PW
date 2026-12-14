@@ -259,3 +259,187 @@ footer {
   font-size: 13px;
   text-align: center;
 }
+
+/* =========================
+   HALAMAN LOGIN DAN DAFTAR
+========================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #eaf3ff, #f5f8fc, #dcecff);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px #123b7018;
+}
+
+.back-link {
+  display: inline-block;
+  color: #1766b1;
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.auth-logo {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #123b70;
+  color: white;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.auth-card h1 {
+  color: #102e54;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.auth-description {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card label {
+  color: #344b67;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-card input,
+.auth-card select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8e1ed;
+  border-radius: 9px;
+  background: white;
+  color: #172b4d;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+  border-color: #1766b1;
+  box-shadow: 0 0 0 3px #1766b115;
+}
+
+.auth-button {
+  width: 100%;
+  background: #1766b1;
+  color: white;
+  padding: 14px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.auth-button:hover {
+  background: #104c88;
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-card form + p {
+  margin-top: 15px;
+  color: #1766b1;
+  font-size: 13px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.auth-footer a {
+  color: #1766b1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
+
+/* DASHBOARD INTEGRITY REPORT */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f5f8fc;
+}
+
+.dashboard-header {
+  min-height: 85px;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  box-shadow: 0 3px 15px #123b700d;
+}
+
+.dashboard-content {
+  padding: 65px 7%;
+}
+
+.dashboard-content h1 {
+  color: #102e54;
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 18px 0;
+}
+
+.dashboard-content > p:not(.tag) {
+  color: #718096;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 30px;
+  margin-top: 35px;
+  max-width: 650px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px #102e540d;
+}
+
+.dashboard-card h2 {
+  color: #123b70;
+  margin-bottom: 12px;
+}
+
+.dashboard-card p {
+  color: #718096;
+  line-height: 1.8;
+}

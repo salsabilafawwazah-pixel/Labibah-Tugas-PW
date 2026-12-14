@@ -1,13 +1,38 @@
-
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { apiRequest } from '../services/api.js'
+
+const router = useRouter()
 
 const email = ref('')
 const password = ref('')
 const role = ref('pelapor')
+const message = ref('')
+const loading = ref(false)
 
-function login() {
-  alert('Login akan dihubungkan ke database pada tahap berikutnya.')
+async function login() {
+  message.value = ''
+  loading.value = true
+
+  try {
+    const result = await apiRequest('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: email.value,
+        password: password.value
+      })
+    })
+
+    message.value = result.message
+    localStorage.setItem('user', JSON.stringify(result.user))
+    await router.push('/dashboard')
+
+  } catch (error) {
+    message.value = error.message
+  } finally {
+    loading.value = false
+  }
 }
 </script>
 
@@ -54,9 +79,11 @@ function login() {
           required
         />
 
-        <button type="submit" class="auth-button">
-          Login Sekarang
-        </button>
+       <button type="submit" class="auth-button" :disabled="loading">
+  {{ loading ? 'Memproses...' : 'Login Sekarang' }}
+</button>
+
+<p v-if="message">{{ message }}</p>
 
       </form>
 
