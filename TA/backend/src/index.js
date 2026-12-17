@@ -1,13 +1,21 @@
 
 import { createServer } from 'node:http'
 import { register, login } from './routes/auth.js'
-import { createReport, getReports } from './routes/reports.js'
+import {
+    createReport,
+    getReports,
+    updateReportStatus
+} from './routes/reports.js'
+import {
+    authenticate,
+    requireOfficer
+} from './middleware/authMiddleware.js'
 
 const server = createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json')
     res.setHeader('Access-Control-Allow-Origin', '*')
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
 
     if (req.method === 'OPTIONS') {
         res.writeHead(204)
@@ -26,82 +34,91 @@ const server = createServer(async (req, res) => {
         }
     }
 
-    // Halaman utama
-    if (req.method === 'GET' && url.pathname === '/') {
-        res.writeHead(200)
-        return res.end(JSON.stringify({
-            status: 'success',
-            message: 'Integrity Report API Berhasil Berjalan!'
-        }))
-    }
+    try {
+        if (req.method === 'GET' && url.pathname === '/') {
+            return response.status(200).json({
+                status: 'success',
+                message: 'Integrity Report API Berhasil Berjalan!'
+            })
+        }
 
-    // Cek kondisi backend
-    if (req.method === 'GET' && url.pathname === '/api/health') {
-        res.writeHead(200)
-        return res.end(JSON.stringify({
-            status: 'success',
-            message: 'Backend Integrity Report aktif'
-        }))
-    }
+        if (req.method === 'GET' && url.pathname === '/api/health') {
+            return response.status(200).json({
+                status: 'success',
+                message: 'Backend Integrity Report aktif'
+            })
+        }
 
-    // Mengambil data laporan
-    if (req.method === 'GET' && url.pathname === '/api/reports') {
-        return await getReports(req, response)
-    }
+        if (req.method === 'GET' && url.pathname === '/api/reports') {
+            if (!await authenticate(req, response)) return
+            if (!requireOfficer(req, response)) return
 
-    // Rute yang membutuhkan data JSON
-    if (
-        req.method === 'POST' &&
-        [
-            '/api/auth/register',
-            '/api/auth/login',
-            '/api/reports'
-        ].includes(url.pathname)
-    ) {
-        try {
+            return await getReports(req, response)
+        }
+
+        const needsBody =
+            (req.method === 'POST' &&
+                ['/api/auth/register', '/api/auth/login', '/api/reports'].includes(url.pathname)) ||
+            (req.method === 'PUT' && url.pathname === '/api/reports/status')
+
+        if (needsBody) {
             let body = ''
 
             for await (const chunk of req) {
                 body += chunk
-
-                if (body.length > 10000) {
-                    res.writeHead(413)
-                    return res.end(JSON.stringify({
-                        status: 'error',
-                        message: 'Data terlalu besar'
-                    }))
-                }
             }
 
-            req.body = JSON.parse(body)
+            try {
+                req.body = body ? JSON.parse(body) : {}
+            } catch {
+                return response.status(400).json({
+                    status: 'error',
+                    message: 'Format JSON tidak valid'
+                })
+            }
 
-            if (url.pathname === '/api/auth/register') {
+            if (req.method === 'POST' && url.pathname === '/api/auth/register') {
                 return await register(req, response)
             }
 
-            if (url.pathname === '/api/auth/login') {
+            if (req.method === 'POST' && url.pathname === '/api/auth/login') {
                 return await login(req, response)
             }
 
-            if (url.pathname === '/api/reports') {
+            if (req.method === 'POST' && url.pathname === '/api/reports') {
+                if (!await authenticate(req, response)) return
+
+                if (req.user.role !== 'pelapor') {
+                    return response.status(403).json({
+                        status: 'error',
+                        message: 'Hanya pelapor yang dapat mengirim laporan'
+                    })
+                }
+
                 return await createReport(req, response)
             }
 
-        } catch {
-            res.writeHead(400)
-            return res.end(JSON.stringify({
-                status: 'error',
-                message: 'Format JSON tidak valid'
-            }))
-        }
-    }
+            if (req.method === 'PUT' && url.pathname === '/api/reports/status') {
+                if (!await authenticate(req, response)) return
+                if (!requireOfficer(req, response)) return
 
-    // Jika alamat API tidak ditemukan
-    res.writeHead(404)
-    res.end(JSON.stringify({
-        status: 'error',
-        message: 'Alamat API tidak ditemukan'
-    }))
+                return await updateReportStatus(req, response)
+            }
+        }
+
+        return response.status(404).json({
+            status: 'error',
+            message: 'Alamat API tidak ditemukan'
+        })
+
+    } catch (error) {
+        console.error(error)
+
+        return response.status(500).json({
+            status: 'error',
+            message: 'Terjadi kesalahan pada server'
+        })
+    }
 })
 
 server.listen(3000, () => {

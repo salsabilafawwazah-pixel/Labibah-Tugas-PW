@@ -23,15 +23,15 @@ async function saveReports(reports) {
 // Membuat laporan baru
 export async function createReport(req, res) {
     try {
-        const {
-            name,
-            title,
-            category,
-            chronology,
-            location
-        } = req.body
+       const {
+    title,
+    category,
+    chronology,
+    location
+} = req.body
 
-        if (!name || !title || !category || !chronology) {
+const name = req.user.name
+       if (!title || !category || !chronology) {
             return res.status(400).json({
                 status: 'error',
                 message: 'Data laporan wajib dilengkapi'
@@ -84,6 +84,57 @@ export async function getReports(req, res) {
         return res.status(500).json({
             status: 'error',
             message: 'Gagal mengambil data laporan'
+        })
+    }
+}
+
+
+// Memperbarui status laporan oleh petugas
+export async function updateReportStatus(req, res) {
+    try {
+        const { id, status } = req.body
+
+        const allowedStatuses = [
+            'Menunggu',
+            'Diproses',
+            'Selesai'
+        ]
+
+        if (!id || !allowedStatuses.includes(status)) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'ID atau status laporan tidak valid'
+            })
+        }
+
+        const reports = await readReports()
+
+        const reportIndex = reports.findIndex(
+            report => report.id === id
+        )
+
+        if (reportIndex === -1) {
+            return res.status(404).json({
+                status: 'error',
+                message: 'Laporan tidak ditemukan'
+            })
+        }
+
+        reports[reportIndex].status = status
+        reports[reportIndex].updatedAt = new Date().toISOString()
+
+        await saveReports(reports)
+
+        return res.status(200).json({
+            status: 'success',
+            message: 'Status laporan berhasil diperbarui',
+            report: reports[reportIndex]
+        })
+
+    } catch {
+        return res.status(500).json({
+            status: 'error',
+            message: 'Gagal memperbarui status laporan'
         })
     }
 }

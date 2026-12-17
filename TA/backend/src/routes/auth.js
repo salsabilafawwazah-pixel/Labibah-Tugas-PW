@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomUUID, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
+import { createToken } from '../middleware/authMiddleware.js'
 
 const scryptAsync = promisify(scrypt)
 
@@ -77,6 +78,7 @@ export async function register(req, res) {
             name: name.trim(),
             email: email.trim().toLowerCase(),
             password: await hashPassword(password),
+            role: "pelapor",
             createdAt: new Date().toISOString()
         }
 
@@ -86,11 +88,12 @@ export async function register(req, res) {
         return res.status(201).json({
             status: 'success',
             message: 'Pendaftaran berhasil',
-            user: {
-                id: newUser.id,
-                name: newUser.name,
-                email: newUser.email
-            }
+         user: {
+    id: newUser.id,
+    name: newUser.name,
+    email: newUser.email,
+    role: newUser.role
+}
         })
     } catch {
         return res.status(500).json({
@@ -124,19 +127,80 @@ export async function login(req, res) {
             })
         }
 
-        return res.status(200).json({
-            status: 'success',
-            message: 'Login berhasil',
-            user: {
-                id: user.id,
-                name: user.name,
-                email: user.email
-            }
-        })
+     const token = createToken(user.id)
+
+return res.status(200).json({
+    status: 'success',
+    message: 'Login berhasil',
+    token,
+    user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role || 'pelapor'
+    }
+})
     } catch {
         return res.status(500).json({
             status: 'error',
             message: 'Terjadi kesalahan pada server'
+        })
+    }
+}
+
+
+export async function createOfficer(req, res) {
+    try {
+        const { name, email, password } = req.body
+
+        if (!name || !email || !password) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Nama, email, dan password wajib diisi'
+            })
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Password minimal 8 karakter'
+            })
+        }
+
+        const users = await readUsers()
+
+        const existingUser = users.find(
+            user => user.email.toLowerCase() === email.trim().toLowerCase()
+        )
+
+        if (existingUser) {
+            return res.status(409).json({
+                status: 'error',
+                message: 'Email sudah terdaftar'
+            })
+        }
+
+        const newUser = {
+            id: randomUUID(),
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
+            password: await hashPassword(password),
+            role: 'petugas',
+            createdAt: new Date().toISOString()
+        }
+
+        users.push(newUser)
+        await saveUsers(users)
+
+        return res.status(201).json({
+            status: 'success',
+            message: 'Akun Petugas berhasil dibuat'
+        })
+
+    } catch {
+        return res.status(500).json({
+            status: 'error',
+            message: 'Gagal membuat akun Petugas'
         })
     }
 }

@@ -6,8 +6,9 @@
     "category": "Pelanggaran wewenang",
     "chronology": "Pengujian pengiriman laporan Integrity Report",
     "location": "Kantor pusat",
-    "status": "Menunggu",
-    "createdAt": "2026-12-14T13:24:23.745Z"
+    "status": "Diproses",
+    "createdAt": "2026-12-14T13:24:23.745Z",
+    "updatedAt": "2026-12-17T13:53:17.708Z"
   },
   {
     "id": "5282ad08-0c0a-45a0-92f5-a719fa832e37",
@@ -18,5 +19,36 @@
     "location": "jetak kab.sonkkot",
     "status": "Menunggu",
     "createdAt": "2026-12-14T14:37:19.643Z"
+  },
+  {
+    "id": "68e87dde-f725-46d3-8c45-7b9fbf2b489a",
+    "name": "Syifa Maimunah mubarrok",
+    "title": "Pelanggaran",
+    "category": "Pelanggaran aturan",
+    "chronology": "Ada kejadian tadi yang melanggar hukum",
+    "location": "Wonorejo",
+    "status": "Menunggu",
+    "createdAt": "2026-12-15T08:58:05.681Z"
+  },
+  {
+    "id": "e97c9e9e-08c0-41a3-807a-7a842a0f6c68",
+    "name": "Mamat afandi",
+    "title": "Kemanan",
+    "category": "Lainnya",
+    "chronology": "Pagar saya hilang di depan rumah jam 2 pagi",
+    "location": "Rumah saya sendiri",
+    "status": "Diproses",
+    "createdAt": "2026-12-17T12:37:44.547Z",
+    "updatedAt": "2026-12-17T13:54:57.531Z"
+  },
+  {
+    "id": "e65b5a2a-f768-43d1-b6cc-65227a19cd7a",
+    "name": "lala",
+    "title": "kasusa",
+    "category": "Penyalahgunaan wewenang",
+    "chronology": "tadi menabrak kipas anvgijn",
+    "location": "jendela putih",
+    "status": "Menunggu",
+    "createdAt": "2026-12-17T13:41:05.965Z"
   }
 ]

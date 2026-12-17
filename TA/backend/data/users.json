@@ -26,5 +26,50 @@
     "email": "salsabulu@gmail.com",
     "password": "7d335991-0d34-4c5e-8305-4e8ef525b9fb:8c7e2e9ce306eff8a28e4c79cc62cffb23122d8a665a0cb522614194bdc1e5b2fe3ad61eb50d740b0e10f4727b74cce07f7848a17829e99182fa5813a049fefc",
     "createdAt": "2026-12-14T13:58:22.024Z"
+  },
+  {
+    "id": "7657e7b1-1e1d-4dde-8097-8a9b6309efb6",
+    "name": "risma",
+    "email": "rismasanti@gmail.com",
+    "password": "d566ead0-2502-4368-afb6-5af081aef98c:cf00e3d38dc50393757adab7a3725b517893cb9b5c9862aa4b6362fade039ee6ca25fccfd8e1bbefd8f9690972b96f20857f22ca9c21bdc9b6701c767e1ed144",
+    "createdAt": "2026-12-15T08:42:32.439Z"
+  },
+  {
+    "id": "875f9add-67fb-4791-9728-bc93fee292df",
+    "name": "Syifa Maimunah mubarrok",
+    "email": "ramadhansyifa007@gmail.com",
+    "password": "78c2437f-ad82-4fce-994b-70da22f72a7d:8fec598b9af7ec567019e0809b4bf7a892f3af5a98a6d179e0a0f20ed967bb57d4c029497a6bfb5478d3e61589bced6041e63081d9219ab9d678d44e1417b079",
+    "createdAt": "2026-12-15T08:54:07.024Z"
+  },
+  {
+    "id": "7e751b7c-fa81-42f3-a628-e9a8459f47a2",
+    "name": "Syifa Maimunah mubarrok",
+    "email": "syifa@gmail.com",
+    "password": "a48c14f0-64b3-484f-a7ef-97907cdd1418:aafb56887989a9e335198ea841585c3820bfd2167113d4d6b11dbf04462dfa7706713fb3eeff7eff969a32a0398331c3951dfa0d1796de243f6fc53528f4a8ef",
+    "createdAt": "2026-12-15T08:55:36.479Z"
+  },
+  {
+    "id": "e032b068-0e03-44df-a87a-5cc153791fad",
+    "name": "Petugas Integrity Report",
+    "email": "petugas@integrityreport.com",
+    "password": "e0fade9f-8605-4c18-9e1b-a1798b383d0e:f37c1b3c5eea5193fe5ef8f4721393936ca791d6cbeb3e4aef704dc1794578ccd9bb400a0ab1840f9db386d9d96d82f4a1c3db8faa6ece9b5113741447d03edb",
+    "role": "petugas",
+    "createdAt": "2026-12-15T09:33:38.288Z"
+  },
+  {
+    "id": "a27bc22a-2fc9-4714-b675-305c319539d2",
+    "name": "Mamat",
+    "email": "mamat@gmail.com",
+    "password": "ebe03481-c0bd-4f97-b772-2124cdef5c17:16119969ec2976f728384859db4e9dca1095410bfd5e3d46ea69b7a683e0f794f151d665557916bfba602cf5160ff91e98c40cc8a733786ca27e48935b54cbfd",
+    "role": "pelapor",
+    "createdAt": "2026-12-17T12:36:14.189Z"
+  },
+  {
+    "id": "5dcb60e4-1a87-407c-ac66-e9af158f4590",
+    "name": "lala",
+    "email": "salsabilaelek@gmail.com",
+    "password": "bb0506b2-6c18-4434-949b-75d917427833:ddd04f25c33de1106151584aff20e6dfa464517e5c4c12eb5ebbc06df6d6ff87ca2b8e6a6a34d7199645ba3ef86ef6089099402ce4746c2c96003161d224f59a",
+    "role": "pelapor",
+    "createdAt": "2026-12-17T13:40:10.131Z"
   }
 ]

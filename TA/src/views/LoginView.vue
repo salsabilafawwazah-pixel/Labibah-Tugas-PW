@@ -23,10 +23,19 @@ async function login() {
         password: password.value
       })
     })
+message.value = result.message
 
-    message.value = result.message
-    localStorage.setItem('user', JSON.stringify(result.user))
+// Simpan token autentikasi
+localStorage.setItem('token', result.token)
+
+// Simpan data pengguna
+localStorage.setItem('user', JSON.stringify(result.user))
+
+if (result.user.role === 'petugas') {
+    await router.push('/officer')
+} else {
     await router.push('/dashboard')
+}
 
   } catch (error) {
     message.value = error.message
